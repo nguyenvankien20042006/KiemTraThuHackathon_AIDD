@@ -14,7 +14,7 @@ public interface StayRepository extends JpaRepository<Stay, Long> {
   @Query(
       "SELECT s FROM Stay s "
           + "WHERE (:status IS NULL OR s.status = :status) "
-          + "AND (:petName IS NULL OR LOWER(s.petName) LIKE LOWER(CONCAT('%', :petName, '%')) ESCAPE '\\\\') "
+          + "AND (:petName IS NULL OR LOWER(s.petName) LIKE LOWER(CONCAT('%', :petName, '%')) ESCAPE '!') "
           + "ORDER BY s.id ASC")
   List<Stay> searchStays(@Param("petName") String petName, @Param("status") StayStatus status);
 

@@ -236,8 +236,8 @@ public class StayService {
     }
     return value
         .trim()
-        .replace("\\", "\\\\")
-        .replace("%", "\\%")
-        .replace("_", "\\_");
+        .replace("!", "!!")
+        .replace("%", "!%")
+        .replace("_", "!_");
   }
 }
