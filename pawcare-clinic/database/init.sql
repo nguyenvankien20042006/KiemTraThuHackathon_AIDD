@@ -12,7 +12,23 @@ CREATE TABLE stays (
   check_in_date DATE NOT NULL,
   nights INT NOT NULL,
   total_price INT NOT NULL,
-  status VARCHAR(20) NOT NULL DEFAULT 'BOOKED'
+  status VARCHAR(20) NOT NULL DEFAULT 'BOOKED',
+  reschedule_count INT NOT NULL DEFAULT 0,
+  total_fee INT NOT NULL DEFAULT 0,
+  loyalty_code VARCHAR(50) NULL,
+  discount INT NOT NULL DEFAULT 0,
+  final_amount INT NULL
+);
+
+CREATE TABLE reschedule_logs (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  stay_id BIGINT NOT NULL,
+  old_date DATE NOT NULL,
+  new_date DATE NOT NULL,
+  days_before BIGINT NOT NULL,
+  fee INT NOT NULL,
+  performed_date DATE NOT NULL,
+  CONSTRAINT fk_reschedule_logs_stay FOREIGN KEY (stay_id) REFERENCES stays(id) ON DELETE CASCADE
 );
 
 -- Default system date (PAWCARE_TODAY): 2026-12-20
@@ -26,3 +42,5 @@ INSERT INTO stays (pet_name, owner_name, kennel_type, check_in_date, nights, tot
   ('Bi',    'Hoang Duc Anh',   'SMALL', '2026-12-26', 1, 200000, 'BOOKED'),
   ('Na',    'Bui Thanh Mai',   'SMALL', '2026-12-26', 1, 200000, 'BOOKED'),
   ('Xoai',  'Dang Quang Vinh', 'SMALL', '2026-12-26', 1, 200000, 'BOOKED');
+
+UPDATE stays SET final_amount = total_price WHERE status = 'COMPLETED' AND final_amount IS NULL;
